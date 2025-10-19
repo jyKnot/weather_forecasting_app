@@ -1,12 +1,28 @@
-# React + Vite
+# Weather Forecasting App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and dynamic weather app built with React that fetches real-time weather data from the OpenWeatherMap API.
+Users can search for any city and view current weather details such as temperature, humidity, and wind speed.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* Search weather by city name
+* Displays temperature, humidity, wind speed, and weather condition
+* Fetches live data from OpenWeatherMap API
+* Clean, responsive, and modern UI design
+* Smooth transitions for better user experience
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React.js
+* OpenWeatherMap API 
+* CSS / Styled Components 
+* JavaScript 
+
+## Installation & Setup
+
+1. Clone the repo: 
+2. Install dependencies - npm install
+3. Add your own OpenWeatherMap API Key
+   1. Create an .env file and add VITE_OPENWEATHER_API_KEY=your_api_key_here
+4. Start the server - npm start
+5. Open your browser and visit http://localhost:5174

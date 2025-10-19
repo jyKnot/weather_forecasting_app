@@ -1,21 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import useFetchWeather from './hooks/useFetchWeather';
-import './App.css';
+import React, { useMemo, useState } from "react";
+import useFetchWeather from "./hooks/useFetchWeather";
+import "./App.css";
 import SearchBar from "./components/SearchBar";
+import WeatherApp from "./components/WeatherApp"; // 👈 import your MUI display component
 
 function App() {
   const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
   const [place, setPlace] = useState(null); // { name, state, country, lat, lon }
-
-  <div style={{ maxWidth: 640, margin: "16px auto" }}>
-  <SearchBar onPlaceSelect={setPlace} />
-  {place && (
-    <p style={{ color: "white", marginTop: 8 }}>
-      Selected: {place.name}{place.state ? `, ${place.state}` : ""}{place.country ? `, ${place.country}` : ""} ({place.lat.toFixed(2)}, {place.lon.toFixed(2)})
-    </p>
-  )}
-</div>
-
 
   // Build the URL only when a place is selected
   const url = useMemo(() => {
@@ -34,41 +25,63 @@ function App() {
   const { data, loading, error } = useFetchWeather(url);
 
   return (
-    <div className="app">
-
-
-      {/* Put the search bar near the top; when a city is chosen, it updates `place` */}
+    <div className="app" style={{ padding: "16px" }}>
+      {/* --- Search Bar --- */}
       <div style={{ maxWidth: 640, margin: "16px auto" }}>
         <SearchBar onPlaceSelect={setPlace} />
+        {place && (
+          <p style={{ color: "white", marginTop: 8 }}>
+            Selected: {place.name}
+            {place.state ? `, ${place.state}` : ""}
+            {place.country ? `, ${place.country}` : ""} (
+            {place.lat.toFixed(2)}, {place.lon.toFixed(2)})
+          </p>
+        )}
       </div>
 
-      <h1 className="heading">Weather</h1>
+      {/* --- App heading --- */}
+      <h1 className="heading" style={{ color: "white", textAlign: "center" }}>
+        Weather
+      </h1>
 
+      {/* --- Conditional rendering --- */}
       {!place && (
-        <p className="info">Search and select a city to see the forecast.</p>
+        <p className="info" style={{ textAlign: "center", color: "white" }}>
+          Search and select a city to see the forecast.
+        </p>
+      )}
+      {place && loading && (
+        <p className="info" style={{ textAlign: "center", color: "white" }}>
+          Loading...
+        </p>
+      )}
+      {place && error && (
+        <p className="error" style={{ textAlign: "center", color: "red" }}>
+          Error: {error}
+        </p>
       )}
 
-      {place && loading && <p className="info">Loading...</p>}
-      {place && error && <p className="error">Error: {error}</p>}
-
+      {/* --- Weather Display --- */}
       {place && data && (
-        <>
-          <h2 className="subheading">
-            {data.city?.name}, {data.city?.country}
-          </h2>
-          <div className="grid">
-            {data.list?.slice(0, 8).map((item) => (
-              <div key={item.dt} className="card">
-                <p>{new Date(item.dt * 1000).toLocaleString()}</p>
-                <p>Temp: {Math.round(item.main.temp)}°C</p>
-                <p>
-                  {item.weather?.[0]?.main} — {item.weather?.[0]?.description}
-                </p>
-                <p>Wind: {Math.round(item.wind.speed)} m/s</p>
-              </div>
-            ))}
-          </div>
-        </>
+        <WeatherApp
+          city={`${data.city?.name}, ${data.city?.country}`}
+          current={{
+            temp: data.list[0].main.temp,
+            wind: data.list[0].wind.speed,
+            humidity: data.list[0].main.humidity,
+            description: data.list[0].weather[0].description,
+          }}
+          forecast={data.list.map((item) => ({
+            time: item.dt_txt,
+            temp: item.main.temp,
+            condition: item.weather[0].main,
+            wind: item.wind.speed,
+          }))}
+          onSearch={(query) => {
+            // Optional: you could later replace this with direct geocoding search
+            console.log("Manual search triggered:", query);
+          }}
+        />
       )}
     </div>
   );
